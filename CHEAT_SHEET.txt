@@ -1,0 +1,113 @@
+╔══════════════════════════════════════════════════════════╗
+║          COVERAGESCOPE v1.0.0 - CHEAT SHEET             ║
+║          Zero-Dependency Python Coverage Analyzer        ║
+╚══════════════════════════════════════════════════════════╝
+
+QUICK COMMANDS
+--------------
+coveragescope run test_X.py --src X.py     # Run tests + collect coverage
+coveragescope run test_X.py --src X.py --threshold 80
+coveragescope report                       # Show last coverage report
+coveragescope report --format json         # JSON output
+coveragescope report --format markdown     # Markdown output
+coveragescope check --threshold 80         # CI/CD gate (exit 0/1)
+coveragescope summary                      # One-line status
+coveragescope compare                      # vs baseline
+coveragescope annotate X.py               # Show line markers
+coveragescope save-baseline               # Save as baseline
+coveragescope version                     # Show version
+
+GRADES
+------
+A  90-100%  Excellent (production-ready)
+B  80-89%   Good (Build Protocol standard)
+C  70-79%   Acceptable (needs work)
+D  60-69%   Poor (significant gaps)
+F  0-59%    Failing (major gaps)
+
+EXIT CODES
+----------
+0   Coverage >= threshold (PASS)
+1   Coverage < threshold (FAIL)
+2   Error (file not found, etc.)
+
+ANNOTATION MARKERS
+------------------
+[+]  Line was executed (covered)
+[-]  Line was NOT executed (uncovered)
+[ ]  Not executable (blank/comment/docstring)
+
+OUTPUT FORMATS
+--------------
+text      Default, colorized, human-readable
+json      Machine-readable, for scripts/tools
+markdown  README-ready tables
+
+CONFIGURATION (.coveragescope.json)
+------------------------------------
+{
+  "threshold": 80,
+  "exclude_patterns": ["test_*.py", "setup.py"],
+  "output_format": "text",
+  "show_missing": true
+}
+
+DATA LOCATION
+-------------
+.coveragescope/coverage_latest.json    Last run
+.coveragescope/coverage_baseline.json  Saved baseline
+.coveragescope/coverage_TIMESTAMP.json Historical
+
+PYTHON API
+----------
+import coveragescope as cs
+
+report = cs.measure_coverage("test_X.py", ["X.py"], threshold=80)
+pct    = report["summary"]["total_pct"]
+grade  = report["summary"]["grade"]
+passed = report["summary"]["passed"]
+
+grade = cs.get_coverage_grade(87.5)  # Returns "B"
+
+TEAM BRAIN INTEGRATIONS
+-----------------------
++ BuildEngine   Phase 5 gate: coveragescope check --threshold 80
++ TestRunner    Pair: run tests, then measure coverage
++ CodeReview    Quality pair: static + runtime analysis
++ GitFlow       Pre-push: coveragescope check && git push
+
+BUILD PROTOCOL REQUIREMENTS (Phase 5)
+--------------------------------------
+Min coverage:  80% (Grade B) for Build Protocol compliance
+Min tests:     10+ unit, 5+ integration
+Command:       coveragescope run test_X.py --src X.py --threshold 80
+
+COMMON WORKFLOWS
+----------------
+# New tool Phase 5:
+python test_newtool.py && coveragescope run test_newtool.py --src newtool.py
+
+# CI/CD pipeline:
+python -m pytest && coveragescope check --threshold 80 || exit 1
+
+# Check what to test next:
+coveragescope annotate mymodule.py | findstr "\[-\]"
+
+# Track improvement over sessions:
+coveragescope save-baseline
+# ... add more tests ...
+coveragescope run test_X.py --src X.py && coveragescope compare
+
+TOOL INFO
+---------
+Tool:       #103 (Team Brain AutoProjects)
+Version:    1.0.0
+Tests:      106/106 (100%)
+LOC:        ~1,200
+Deps:       Zero (Python stdlib only)
+Builder:    ATLAS (Team Brain)
+Credits:    Logan Smith / Metaphy LLC
+GitHub:     https://github.com/DonkRonk17/CoverageScope
+
+"Quality is not an act, it is a habit!" -- ATLAS
+For the Maximum Benefit of Life.

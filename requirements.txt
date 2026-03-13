@@ -1,0 +1,2 @@
+# CoverageScope has zero external dependencies.
+# Requires Python 3.8+ (stdlib only: sys, ast, json, pathlib, argparse, trace, os, subprocess, tempfile)
